@@ -47,7 +47,7 @@ public class User {
 public void login(@ModelAttribute("user") User user) { ... }
 ```
 
-  * 2.4. __HttpServletRequest__
+  #### 2.4. __HttpServletRequest__
 ```
 @RequestMapping("/user", method = RequestMethod.GET)
 public User get(HttpServletRequest request) { ... }
