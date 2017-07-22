@@ -93,3 +93,54 @@ Spring Boot 默认会加载 `logging.config=classpath:log4j2-spring.xml` 或 `lo
   </Loggers>
 </Configuration>
 ```
+
+### 2. JSON
+Spring Boot 默认使用 Jackson 。
+
+#### 2.1 日期格式化
+参考 <http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#appendix>
+```
+spring.jackson.date-format=yyyy-MM-dd HH:mm:ss
+spring.jackson.time-zone=GMT+8
+```
+
+### 3. JSP
+#### 3.1  添加 POM 依赖
+```
+<!-- web mvc、restful、jackson、aop、...... -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+
+<!-- servlet依赖 -->
+<dependency>
+  <groupId>javax.servlet</groupId>
+  <artifactId>javax.servlet-api</artifactId>
+  <scope>provided</scope>
+</dependency>
+
+<!-- JSP标准标签库 -->
+<dependency>
+  <groupId>javax.servlet</groupId>
+  <artifactId>jstl</artifactId>
+</dependency>
+
+<!-- tomcat支持 -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-tomcat</artifactId>
+  <scope>provided</scope>
+</dependency>
+<dependency>
+  <groupId>org.apache.tomcat.embed</groupId>
+  <artifactId>tomcat-embed-jasper</artifactId>
+  <scope>provided</scope>
+</dependency>
+```
+
+#### 3.2 配置 application.properties
+```
+spring.mvc.view.prefix=/WEB-INF/jsp
+spring.mvc.view.suffix=.jsp
+```
