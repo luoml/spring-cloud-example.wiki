@@ -97,7 +97,7 @@ Spring Boot 默认会加载 `logging.config=classpath:log4j2-spring.xml` 或 `lo
 ### 2. JSON
 Spring Boot 默认使用 Jackson 。
 
-#### 2.1 日期格式化
+#### 2.1. 日期格式化
 参考 <http://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#appendix>
 ```
 spring.jackson.date-format=yyyy-MM-dd HH:mm:ss
@@ -105,7 +105,7 @@ spring.jackson.time-zone=GMT+8
 ```
 
 ### 3. JSP
-#### 3.1  添加 POM 依赖
+#### 3.1.  添加 POM 依赖
 ```
 <!-- web mvc、restful、jackson、aop、...... -->
 <dependency>
@@ -139,8 +139,74 @@ spring.jackson.time-zone=GMT+8
 </dependency>
 ```
 
-#### 3.2 配置 application.properties
+#### 3.2. 配置 application.properties
 ```
 spring.mvc.view.prefix=/WEB-INF/jsp
 spring.mvc.view.suffix=.jsp
+```
+
+### 4. Servlet
+在 Spring Boot 中，自定义 Servlet 有两种方式。
+#### 4.1. 代码注册方式
+1. 配置 POM 依赖
+```
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+```
+2. 自定义 Servlet ，继承 HttpServlet
+```
+public class MyServlet1 extends HttpServlet {
+  private static final long serialVersionUID = -7344886891091037086L;
+
+  @Override
+  protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    PrintWriter out = resp.getWriter();
+    out.print("MyServlet1");
+    out.flush();
+    out.close();
+  }
+}
+```
+
+3. 注册 Servlet
+```
+@Bean
+public ServletRegistrationBean registerServlet() {
+  return new ServletRegistrationBean(new MyServlet1(), "/servlet/myservlet1");
+}
+```
+
+#### 4.2. 注解注册方式
+1. 配置 POM 依赖
+```
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+```
+2. 自定义 Servlet ，继承 HttpServlet；注意增加 `@WebServlet` 注解
+```
+@WebServlet("/servlet/myservlet2")
+public class MyServlet2 extends HttpServlet {
+  private static final long serialVersionUID = -7344886891091037086L;
+
+  @Override
+  protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    PrintWriter out = resp.getWriter();
+    out.print("MyServlet2");
+    out.flush();
+    out.close();
+  }
+}
+```
+
+3. 在 Spring Boot 启动类，启用 `@ServletComponentScan`，扫描 Servlet 
+```
+@ServletComponentScan
+@SpringBootApplication
+public class SpringBootServletApplication {
+  ......
+}
 ```
