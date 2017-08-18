@@ -7,7 +7,7 @@
   * paramType：参数位置
     * header --> 请求参数的获取：@RequestHeader
     * query --> 请求参数的获取：@RequestParam
-    * path（用于restful接口） --> 请求参数的获取：@PathVariable
+    * path --> 请求参数的获取：@PathVariable （用于restful接口）
     * body --> 请求参数的获取：@RequestBody
     * form --> 请求参数的获取：@ModelAttribute
   * name：参数名
