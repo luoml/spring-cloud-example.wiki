@@ -6,10 +6,10 @@
   * 用在@ApiImplicitParams注解中，指定一个请求参数
   * paramType：参数位置
     * header --> 请求参数的获取：@RequestHeader
-    * query-->请求参数的获取：@RequestParam
-    * path（用于restful接口）-->请求参数的获取：@PathVariable
-    * body
-    * form
+    * query --> 请求参数的获取：@RequestParam
+    * path（用于restful接口） --> 请求参数的获取：@PathVariable
+    * body --> 请求参数的获取：@RequestBody
+    * form --> 请求参数的获取：@ModelAttribute
   * name：参数名
   * dataType：参数类型
   * required：是否必传
