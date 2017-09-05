@@ -1,4 +1,4 @@
-### 查看提交日志
+### 日志
 
 _一行显示分支合并历史、缩略提交校验码 (SHA-1)_
 ```
@@ -15,12 +15,29 @@ _一行显示自 2017-08-20 之后作者为 luoml 的日志记录_
 git log --oneline --committer=luoml --since="2017-08-20"
 ```
 
-### GIT 仓库迁移
+### 分支
+
+_查看所有分支_
+```
+git branch -a
+```
+
+_查看本地仓库分支_
+```
+git branch
+```
 
 _查看远程仓库分支_
 ```
 git branch -r
 ```
+
+_创建并切换到该分支_
+```
+git checkout -b <branchName>
+```
+
+### 仓库迁移
 
 _查看远程仓库 URL（假设 remote 是 origin）_
 ```
