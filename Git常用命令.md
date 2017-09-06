@@ -32,6 +32,16 @@ _查看远程仓库分支_
 git branch -r
 ```
 
+_创建分支_
+```
+git branch <branchName>
+```
+
+_切换分支_
+```
+git checkout <branchName>
+```
+
 _创建并切换到该分支_
 ```
 git checkout -b <branchName>
