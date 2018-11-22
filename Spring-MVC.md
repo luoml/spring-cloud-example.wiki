@@ -51,3 +51,13 @@ public void login(@ModelAttribute("user") User user) { ... }
 @RequestMapping("/user", method = RequestMethod.GET)
 public User get(HttpServletRequest request) { ... }
 ```
+
+### 3. __@Resource__
+  * J2EE注解
+  * 默认按名称进行装配，名称可以通过name属性指定。
+  * 也可指定type，按类型进行装配。
+
+### 4. __@Autowired__
+  * Spring注解
+  * 默认按类型装配，且依赖对象必须存在，如果允许null值，可以设置`required=false`。
+  * 如果希望使用名称装配，可结合`@Qualifier`注解使用。
